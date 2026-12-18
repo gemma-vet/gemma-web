@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import StoreBadges from '../components/StoreBadges.astro';
+import { links } from '../data/site';
+---
+
+<Base title="Download the app" description="Download Gemma Vet for iPhone or Android." noindex>
+  <Fragment slot="head">
+    <script is:inline define:vars={{ ios: links.appStore, android: links.googlePlay }}>
+      // Send phones straight to their store; desktops see both badges.
+      var ua = navigator.userAgent || '';
+      if (/Android/i.test(ua)) location.replace(android + '&referrer=utm_source%3Dgemma.vet%26utm_content%3Dapp-redirect');
+      else if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) location.replace(ios);
+    </script>
+  </Fragment>
+  <PageHero
+    eyebrow="Mobile app"
+    title="Download Gemma Vet"
+    lede="Share care updates with pet families, or follow your pet’s care with instant notifications. Free on iPhone and Android."
+    center
+  >
+    <div class="badges"><StoreBadges referrer="utm_source=gemma.vet&utm_content=app-page" /></div>
+    <p class="web">On a computer? Open this page on your iPhone or Android phone to download the app.</p>
+  </PageHero>
+</Base>
+
+<style>
+  .badges {
+    display: flex;
+    justify-content: center;
+  }
+  .web {
+    margin-top: 1.5rem;
+    color: var(--muted);
+  }
+</style>

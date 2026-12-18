@@ -1,0 +1,40 @@
+---
+import { links } from '../data/site';
+
+interface Props {
+  size?: 'sm' | 'md';
+  /** Google Play install-referrer value (e.g. `utm_source=website&utm_content=pet-parents`). */
+  referrer?: string;
+}
+const { size = 'md', referrer = 'utm_source=gemma.vet' } = Astro.props;
+const h = size === 'sm' ? 48 : 52;
+const play = `${links.googlePlay}&referrer=${encodeURIComponent(referrer)}`;
+---
+
+<div class="badges">
+  <a href={links.appStore} aria-label="Download Gemma Vet on the App Store" data-store="ios">
+    <img src="/svg/badge-app-store.svg" alt="" width={Math.round((169 / 57) * h)} height={h} loading="lazy" />
+  </a>
+  <a href={play} aria-label="Get Gemma Vet on Google Play" data-store="android">
+    <img src="/svg/badge-google-play.svg" alt="" width={Math.round((182 / 57) * h)} height={h} loading="lazy" />
+  </a>
+</div>
+
+<style>
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  a {
+    display: block;
+    border-radius: 8px;
+    transition: transform 0.15s ease;
+  }
+  a:hover {
+    transform: translateY(-2px);
+  }
+  img {
+    height: auto;
+  }
+</style>
